@@ -34,12 +34,9 @@ arinsal::target_triple() {
 	case "$os:$arch" in
 	Darwin:arm64 | Darwin:aarch64) printf '%s\n' aarch64-apple-darwin ;;
 	Linux:aarch64 | Linux:arm64) printf '%s\n' aarch64-unknown-linux-gnu ;;
-	Darwin:x86_64 | Darwin:amd64 | Linux:x86_64 | Linux:amd64)
-		echo "arinsal: x86-64 is not supported (supported: aarch64-apple-darwin, aarch64-unknown-linux-gnu)" >&2
-		return 1
-		;;
+	Linux:x86_64 | Linux:amd64) printf '%s\n' x86_64-unknown-linux-gnu ;;
 	*)
-		echo "arinsal: unsupported platform $os/$arch (supported: aarch64-apple-darwin, aarch64-unknown-linux-gnu)" >&2
+		echo "arinsal: unsupported platform $os/$arch (supported: aarch64-apple-darwin, aarch64-unknown-linux-gnu, x86_64-unknown-linux-gnu)" >&2
 		return 1
 		;;
 	esac

@@ -13,8 +13,11 @@ if [[ ! "$ASDF_INSTALL_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
 	exit 1
 fi
 target=$(arinsal::target_triple)
-version=$ASDF_INSTALL_VERSION
-filename="arinsal-${version}-${target}.tar.gz"
+# A "-wx" version suffix selects the desktop build (wx and observer) of the same release.
+version=${ASDF_INSTALL_VERSION%-wx}
+variant=""
+[ "$version" != "$ASDF_INSTALL_VERSION" ] && variant="-wx"
+filename="arinsal-${version}-${target}${variant}.tar.gz"
 url=${ASDF_ARINSAL_DOWNLOAD_URL:-${ARINSAL_DIST_URL:-"https://github.com/arinsal-io/arinsal/releases/download/v${version}/${filename}"}}
 url=${url//\{version\}/$version}
 url=${url//\{target\}/$target}

@@ -1,6 +1,9 @@
 # asdf-arinsal
 
-The Arinsal asdf plugin installs the self-contained Arinsal runtime and its bundled Erlang/OTP 29.1.1 libraries.
+An [asdf](https://asdf-vm.com) and [mise](https://mise.jdx.dev) plugin for
+[Arinsal](https://github.com/arinsal-io/arinsal), an experimental drop-in
+replacement for the Erlang Run-Time System (ERTS). The installation includes the
+Erlang/OTP 29.1.1 libraries.
 
 ## Install
 
@@ -9,20 +12,29 @@ asdf plugin add arinsal https://github.com/arinsal-io/asdf-arinsal.git
 asdf install arinsal latest
 ```
 
-Use Arinsal as the Erlang runtime in `.tool-versions`. The `erl`, `erlc`, and `escript` commands are supplied by the Arinsal installation, so asdf-elixir can use it from `PATH`:
+## Use
+
+Put Arinsal in `.tool-versions` in place of Erlang:
 
 ```text
 arinsal 0.1.0
 elixir 1.20.4-otp-29
 ```
 
-## Supported platforms
+Arinsal provides `erl`, `erlc` and `escript`, so Erlang and Elixir tools use it
+as is. To go back to ERTS, replace the `arinsal` line with `erlang 29.1.1`.
 
-- Apple silicon macOS: `aarch64-apple-darwin`
-- ARM64 Linux with GNU libc: `aarch64-unknown-linux-gnu`
+Each release has two builds. The default build is for servers. The `-wx` build
+(for example `0.1.0-wx`) also includes wx and observer for desktop use; it needs
+the wxWidgets libraries on Linux.
 
-x86-64 and Windows are not supported.
+## Platforms
 
-## Private repository access
+- Linux on x86-64
+- Linux on arm64
+- macOS on Apple Silicon
 
-While the Arinsal release and plugin repositories are private, set `GITHUB_API_TOKEN` or `GITHUB_TOKEN` to a GitHub token with read access to both `arinsal-io/arinsal` and `arinsal-io/asdf-arinsal`. The token is used for GitHub's releases API and private release assets. Once both repositories are public, no token is needed.
+## GitHub API limits
+
+The plugin reads the release list from the GitHub API. If you hit the API rate
+limit, set `GITHUB_API_TOKEN` or `GITHUB_TOKEN`.

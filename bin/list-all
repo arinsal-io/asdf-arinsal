@@ -13,7 +13,7 @@ while :; do
 	url="https://api.github.com/repos/arinsal-io/arinsal/releases?per_page=100&page=$page"
 	status=$(arinsal::github_api_get "$url" "$response")
 	if [ "$status" = 404 ] && [ -z "$(arinsal::api_token)" ]; then
-		echo 'arinsal: no public releases found; set GITHUB_API_TOKEN or GITHUB_TOKEN for private releases' >&2
+		echo 'arinsal: no releases found' >&2
 		printf '[]\n' >"$response"
 		break
 	fi
@@ -45,4 +45,5 @@ for page in pathlib.Path(sys.argv[1]).glob("page-*.json"):
 
 for version in sorted(versions, key=lambda value: tuple(int(part) for part in value.split("."))):
     print(version)
+    print(version + "-wx")
 PY
