@@ -39,11 +39,11 @@ for page in pathlib.Path(sys.argv[1]).glob("page-*.json"):
     for release in json.loads(page.read_text(encoding="utf-8")):
         if release.get("draft") or release.get("prerelease"):
             continue
-        match = re.fullmatch(r"v?(0\.\d+\.\d+)", release.get("tag_name", ""))
+        match = re.fullmatch(r"v?(\d+(?:\.\d+)*-\d+)", release.get("tag_name", ""))
         if match:
             versions.add(match.group(1))
 
-for version in sorted(versions, key=lambda value: tuple(int(part) for part in value.split("."))):
+for version in sorted(versions, key=lambda value: (tuple(int(part) for part in value.rsplit("-", 1)[0].split(".")), int(value.rsplit("-", 1)[1]))):
     print(version)
     print(version + "-wx")
 PY
