@@ -3,9 +3,9 @@ set -euo pipefail
 
 plugin_dir=$(CDPATH='' cd -P "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 query=${1:-}
-"$plugin_dir/bin/list-all" | python3 -c 'import sys
+"$plugin_dir/bin/list-all" | python3 -c 'import re, sys
 query = sys.argv[1]
-versions = [line.strip() for line in sys.stdin if line.strip() and line.strip().startswith(query) and (line.strip().endswith("-wx") == query.endswith("-wx"))]
+versions = [line.strip() for line in sys.stdin if line.strip() and re.match(query, line.strip()) and (line.strip().endswith("-wx") == query.endswith("-wx"))]
 if versions:
     print(versions[-1])
 else:
